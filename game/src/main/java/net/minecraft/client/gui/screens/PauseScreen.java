@@ -22,6 +22,7 @@ import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.achievement.StatsScreen;
 import net.minecraft.client.gui.screens.advancements.AdvancementsScreen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
+import net.minecraft.client.gui.screens.SessionLogsScreen;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.server.IntegratedServer;
@@ -105,6 +106,13 @@ public class PauseScreen extends Screen {
          );
       }
 
+      // Session Logs button (subtle placement, easy to find near disconnect)
+      helper.addChild(
+         Button.builder(Component.literal("Session Logs"), button -> this.minecraft.gui.setScreen(new SessionLogsScreen(this)))
+            .width(204)
+            .build(),
+         2
+      );
       this.disconnectButton = helper.addChild(
          Button.builder(
                CommonComponents.disconnectButtonLabel(this.minecraft.isLocalServer()),
