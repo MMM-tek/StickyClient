@@ -91,7 +91,7 @@ public class ChatListener {
    }
 
    public void handlePlayerChatMessage(final PlayerChatMessage message, final GameProfile sender, final ChatType.Bound boundChatType) {
-      SessionLogManager.get().log("Chat <" + sender.getName() + "> " + message.signedContent());
+      SessionLogManager.get().log("Chat <" + (sender.name() != null ? sender.name() : "unknown") + "> " + message.signedContent());
       boolean onlyShowSecure = this.minecraft.options.onlyShowSecureChat().get();
       PlayerChatMessage displayedMessage = onlyShowSecure ? message.removeUnsignedContent() : message;
       Component decoratedMessage = boundChatType.decorate(displayedMessage.decoratedContent());
