@@ -1,5 +1,7 @@
 package io.netty.channel.epoll;
 
+import io.netty.channel.IoHandlerFactory;
+
 public final class EpollIoHandler {
-    public static Object newFactory() { return null; }
+    public static IoHandlerFactory newFactory() { return null; }
 }
