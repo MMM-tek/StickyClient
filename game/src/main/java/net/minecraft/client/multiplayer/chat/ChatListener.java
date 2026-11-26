@@ -8,6 +8,7 @@ import java.util.UUID;
 import java.util.function.BooleanSupplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.SessionLogManager;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.ChatType;
@@ -90,6 +91,7 @@ public class ChatListener {
    }
 
    public void handlePlayerChatMessage(final PlayerChatMessage message, final GameProfile sender, final ChatType.Bound boundChatType) {
+      SessionLogManager.get().log("Chat <" + sender.getName() + "> " + message.signedContent());
       boolean onlyShowSecure = this.minecraft.options.onlyShowSecureChat().get();
       PlayerChatMessage displayedMessage = onlyShowSecure ? message.removeUnsignedContent() : message;
       Component decoratedMessage = boundChatType.decorate(displayedMessage.decoratedContent());
@@ -199,6 +201,7 @@ public class ChatListener {
    }
 
    public void handleSystemMessage(final Component message, final boolean remote) {
+      SessionLogManager.get().log("System: " + message.getString());
       UUID guessedUUID = this.guessChatUUID(message);
       if (!this.minecraft.options.hideMatchedNames().get() || !this.minecraft.isBlocked(guessedUUID)) {
          if (guessedUUID == Util.NIL_UUID || !this.minecraft.isFriendOnlyRestricted(guessedUUID)) {

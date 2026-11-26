@@ -8,6 +8,7 @@ import java.util.function.Supplier;
 import net.lax1dude.eaglercraft.v1_8.sp.gui.RelaySettingsLink;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.SessionLogManager;
 import net.minecraft.client.Options;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -73,6 +74,7 @@ public class PauseScreen extends Screen {
    @Override
    protected void init() {
       if (this.showPauseMenu) {
+         SessionLogManager.get().log("Pause menu opened");
          this.createPauseMenu();
       }
 
