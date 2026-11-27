@@ -6,14 +6,6 @@ import io.netty.channel.EventLoopGroup;
 import io.netty.channel.IoHandlerFactory;
 import io.netty.channel.MultiThreadIoEventLoopGroup;
 import io.netty.channel.ServerChannel;
-import io.netty.channel.epoll.Epoll;
-import io.netty.channel.epoll.EpollIoHandler;
-import io.netty.channel.epoll.EpollServerSocketChannel;
-import io.netty.channel.epoll.EpollSocketChannel;
-import io.netty.channel.kqueue.KQueue;
-import io.netty.channel.kqueue.KQueueIoHandler;
-import io.netty.channel.kqueue.KQueueServerSocketChannel;
-import io.netty.channel.kqueue.KQueueSocketChannel;
 import io.netty.channel.local.LocalChannel;
 import io.netty.channel.local.LocalIoHandler;
 import io.netty.channel.local.LocalServerChannel;
@@ -30,18 +22,6 @@ public abstract class EventLoopGroupHolder {
          return NioIoHandler.newFactory();
       }
    };
-   private static final EventLoopGroupHolder EPOLL = new EventLoopGroupHolder("Epoll", EpollSocketChannel.class, EpollServerSocketChannel.class) {
-      @Override
-      protected IoHandlerFactory ioHandlerFactory() {
-         return EpollIoHandler.newFactory();
-      }
-   };
-   private static final EventLoopGroupHolder KQUEUE = new EventLoopGroupHolder("Kqueue", KQueueSocketChannel.class, KQueueServerSocketChannel.class) {
-      @Override
-      protected IoHandlerFactory ioHandlerFactory() {
-         return KQueueIoHandler.newFactory();
-      }
-   };
    private static final EventLoopGroupHolder LOCAL = new EventLoopGroupHolder("Local", LocalChannel.class, LocalServerChannel.class) {
       @Override
       protected IoHandlerFactory ioHandlerFactory() {
@@ -54,20 +34,7 @@ public abstract class EventLoopGroupHolder {
    private volatile @Nullable EventLoopGroup group;
 
    public static EventLoopGroupHolder remote(final boolean allowNativeTransport) {
-      // Browser/TeaVM builds never have native epoll/kqueue; force NIO to avoid missing classes.
-      if (net.lax1dude.eaglercraft.v1_8.minecraft.EaglerHosted.isActive()) {
-         return NIO;
-      }
-      if (allowNativeTransport) {
-         if (KQueue.isAvailable()) {
-            return KQUEUE;
-         }
-
-         if (Epoll.isAvailable()) {
-            return EPOLL;
-         }
-      }
-
+      // Always NIO for browser/TeaVM and desktop safety. Native epoll/kqueue removed to avoid TeaVM resolution failures.
       return NIO;
    }
 
@@ -102,7 +69,6 @@ public abstract class EventLoopGroupHolder {
             }
          }
       }
-
       return result;
    }
 
