@@ -75,6 +75,8 @@ configurations.configureEach {
 	exclude(group = "io.netty", module = "netty-transport-native-epoll")
 	exclude(group = "io.netty", module = "netty-transport-native-kqueue")
 	exclude(group = "io.netty", module = "netty-transport-native-unix-common")
+	exclude(group = "io.netty", module = "netty-transport-classes-io_uring")
+	exclude(group = "io.netty", module = "netty-transport-native-io_uring")
 }
 
 dependencies {
