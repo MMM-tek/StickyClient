@@ -7,5 +7,5 @@ public interface IoHandler {
     default void destroy() {}
     default boolean isCompatible(Class<?> cls) { return true; }
     default IoRegistration register(IoHandle handle) { return null; }
-    default int run(Object context) { return 0; }
+    default int run(IoHandlerContext context) { return 0; }
 }
