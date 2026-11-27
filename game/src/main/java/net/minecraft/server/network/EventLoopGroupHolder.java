@@ -54,6 +54,10 @@ public abstract class EventLoopGroupHolder {
    private volatile @Nullable EventLoopGroup group;
 
    public static EventLoopGroupHolder remote(final boolean allowNativeTransport) {
+      // Browser/TeaVM builds never have native epoll/kqueue; force NIO to avoid missing classes.
+      if (net.lax1dude.eaglercraft.v1_8.minecraft.EaglerHosted.isActive()) {
+         return NIO;
+      }
       if (allowNativeTransport) {
          if (KQueue.isAvailable()) {
             return KQUEUE;
