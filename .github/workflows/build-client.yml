@@ -11,7 +11,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
 
     steps:
       - name: Checkout
@@ -27,14 +27,14 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build WasmGC client
-        run: ./gradlew :target_teavm_wasm_gc:generateWasmGC --no-daemon --stacktrace
+        run: ./gradlew :target_teavm_wasm_gc:generateWasmGC --no-daemon --stacktrace -PeaglerFastLink=true
         env:
-          GRADLE_OPTS: "-Xmx6g -Dorg.gradle.jvmargs=-Xmx6g"
+          GRADLE_OPTS: "-Xmx5g -XX:+UseG1GC -Dorg.gradle.jvmargs=-Xmx5g"
 
       - name: Find output HTML / Wasm
         run: |
           echo "Build directory contents:"
-          find target_teavm_wasm_gc/build -type f -name "*.html" -o -name "*.wasm" -o -name "*.js" | head -30
+          find target_teavm_wasm_gc/build -type f \( -name "*.html" -o -name "*.wasm" -o -name "*.js" \) | head -30
 
       - name: Upload client artifacts
         uses: actions/upload-artifact@v4
