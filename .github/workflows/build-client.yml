@@ -29,7 +29,7 @@ jobs:
       - name: Build WasmGC client
         run: ./gradlew :target_teavm_wasm_gc:generateWasmGC --no-daemon --stacktrace -PeaglerFastLink=true
         env:
-          GRADLE_OPTS: "-Xmx5g -XX:+UseG1GC -Dorg.gradle.jvmargs=-Xmx5g"
+          GRADLE_OPTS: "-Xmx5g -Xss4m -XX:+UseG1GC -Dorg.gradle.jvmargs=-Xmx5g -Xss4m"
 
       - name: Find output HTML / Wasm
         run: |
