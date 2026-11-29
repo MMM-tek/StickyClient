@@ -32,7 +32,7 @@ jobs:
       - name: Build WasmGC client
         run: ./gradlew :target_teavm_wasm_gc:generateWasmGC --no-daemon --stacktrace -PeaglerFastLink=true
         env:
-          GRADLE_OPTS: "-Xmx13g -Xss8m -XX:+UseG1GC -XX:MaxMetaspaceSize=1g -Dorg.gradle.jvmargs=-Xmx13g -Xss8m -XX:+UseG1GC -XX:MaxMetaspaceSize=1g"
+          GRADLE_OPTS: "-Xmx12g -Xss32m -XX:+UseG1GC -XX:MaxMetaspaceSize=1g -Dorg.gradle.jvmargs=-Xmx12g -Xss32m -XX:+UseG1GC -XX:MaxMetaspaceSize=1g"
 
       - name: Find output HTML / Wasm
         run: |
