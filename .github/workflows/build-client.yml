@@ -30,9 +30,9 @@ jobs:
         run: free -h
 
       - name: Build WasmGC client
-        run: ./gradlew :target_teavm_wasm_gc:generateWasmGC --no-daemon --stacktrace -PeaglerFastLink=true
+        run: ./gradlew :target_teavm_wasm_gc:generateWasmGC --no-daemon --stacktrace -PeaglerFastLink=true -PeaglerIncrementalSimple=true
         env:
-          GRADLE_OPTS: "-Xmx12g -Xss32m -XX:+UseG1GC -XX:MaxMetaspaceSize=1g -Dorg.gradle.jvmargs=-Xmx12g -Xss32m -XX:+UseG1GC -XX:MaxMetaspaceSize=1g"
+          GRADLE_OPTS: "-Xmx10g -Xss128m -XX:+UseG1GC -XX:MaxMetaspaceSize=1g -Dorg.gradle.jvmargs=-Xmx10g -Xss128m -XX:+UseG1GC -XX:MaxMetaspaceSize=1g"
 
       - name: Find output HTML / Wasm
         run: |
