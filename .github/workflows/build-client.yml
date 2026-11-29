@@ -26,10 +26,13 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Build WasmGC client (low memory)
-        run: ./gradlew :target_teavm_wasm_gc:generateWasmGC --no-daemon --stacktrace -PeaglerFastLink=true -PeaglerIncrementalSimple=true -Dteavm.fastGlobalAnalysis=true
+      - name: Show available memory
+        run: free -h
+
+      - name: Build WasmGC client
+        run: ./gradlew :target_teavm_wasm_gc:generateWasmGC --no-daemon --stacktrace -PeaglerFastLink=true
         env:
-          GRADLE_OPTS: "-Xmx5g -Xss4m -XX:+UseG1GC -Dorg.gradle.jvmargs=-Xmx5g -Xss4m -XX:+UseG1GC"
+          GRADLE_OPTS: "-Xmx13g -Xss8m -XX:+UseG1GC -XX:MaxMetaspaceSize=1g -Dorg.gradle.jvmargs=-Xmx13g -Xss8m -XX:+UseG1GC -XX:MaxMetaspaceSize=1g"
 
       - name: Find output HTML / Wasm
         run: |
